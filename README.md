@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Candidate Filtering & Ranking System
 
-## Getting Started
+A specialized Next.js application designed for recruiters to create job descriptions with custom scoring weights and automatically rank candidates based on skill match, experience, and location.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. Job Management
+- **JD Input**: Recruiters can input job titles, descriptions, and salary ranges.
+- **Skill Dictionary**: Interactive UI to quickly tag required and preferred skills.
+- **Scoring Configuration**: Custom weights for required skills, preferred skills, experience, and semantic matching.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Candidate Talent Pool
+- **Profile Creation**: Add candidates with specific skills, years of experience, and location.
+- **Resume Indexing**: Store full resume text for future semantic matching.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Intelligent Ranking System (`/find/[id]`)
+- **Hard Filtering**: Automatically excludes candidates who do not meet the minimum experience or location requirements.
+- **Weighted Scoring**: Calculates a match percentage based on:
+  - **Required Skill Match**: High-weight influence on the final rank.
+  - **Preferred Skill Match**: Supplementary score boost.
+  - **Experience Alignment**: Direct comparison against JD requirements.
+- **Explainable UI**: Clearly displays "Matched Skills" vs "Missing Key Skills" for every candidate.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
 
-## Learn More
+- **Frontend**: React 18, Next.js 15 (App Router), Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: MongoDB via Mongoose
+- **Styling**: Modern, minimal UI with responsive Sidebar filtering
 
-To learn more about Next.js, take a look at the following resources:
+## 📂 File Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Referencing the project architecture:
+- `app/api/db/jobs/[id]`: Fetches specific job requirements and weights.
+- `app/api/db/candidates`: Manages the global talent pool.
+- `app/find/[id]`: The core ranking engine and recruiter dashboard.
+- `models/`: Mongoose schemas for `Job` and `Candidate`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ⚙️ Logic Explanation (Assignment Compliance)
 
-## Deploy on Vercel
+1. **Filtering**: The system applies hard constraints first. If a job requires 5 years of experience and is restricted to "London", candidates with 3 years or based in "NYC" are filtered out of the active view.
+2. **Scoring Formula**: 
+   $$Final Score = (ReqMatch \times W_r) + (PrefMatch \times W_p) + (ExpMatch \times W_e)$$
+   Where $W$ represents the weights defined by the recruiter during job creation.
+3. **Normalization**: All scores are normalized to a 0-100% scale for easy comparison.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚦 Getting Started
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone the repository.
+2. Create a `.env` file with your `MONGO_URI`.
+3. Install dependencies:
+   ```bash
+   npm install
